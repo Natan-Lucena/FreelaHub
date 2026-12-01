@@ -63,7 +63,7 @@ Os diagramas são mantidos em Structurizr DSL no arquivo [`docs/c4/workspace.dsl
 
 No Structurizr, o duplo clique desce um nível: FreelaHub no C1 abre o C2, a API Backend no C2 abre o C3 da API, e cada caixa "Casos de Uso" no C3 abre o C4 da sua fatia.
 
-Para ver todos os níveis, incluindo os diagramas de código, rode o Structurizr localmente com Docker (o [playground.structurizr.com](https://playground.structurizr.com) mostra só do C1 ao C3, porque não carrega as imagens do C4):
+Para visualizar no navegador, cole o conteúdo do `workspace.dsl` em [playground.structurizr.com](https://playground.structurizr.com); os diagramas de código são carregados do GitHub, então é preciso internet. Para visualizar localmente com Docker:
 
 ```bash
 cd docs/c4
