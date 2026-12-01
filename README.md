@@ -31,6 +31,26 @@ As decisões arquiteturais estão registradas em [`docs/decisoes`](docs/decisoes
 ## Stack
 React e TypeScript no frontend, Node.js, Express e TypeScript no backend, PostgreSQL como banco de dados e Docker Compose para execução local.
 
+## Como executar
+Requer Docker com Docker Compose. Na raiz do repositório:
+
+```bash
+cp .env.example .env          # ajuste as senhas e o JWT_SECRET se quiser
+docker compose up --build -d
+```
+
+| Serviço | Endereço |
+|---|---|
+| Aplicação Web | http://localhost:8080 |
+| API | http://localhost:3000 (saúde em `/saude`) |
+| PostgreSQL | `localhost:5433` (usuário, senha e banco do `.env`) |
+
+A API aplica as migrations ao subir e cria o Administrador com `ADMIN_EMAIL` e `ADMIN_SENHA` do `.env`. Clientes e freelancers se cadastram pela tela de cadastro. A Aplicação Web do Docker usa sempre a API real (`VITE_USE_MOCK=false`). As notificações simuladas (RF07) aparecem em `docker compose logs -f api`.
+
+Para encerrar, use `docker compose down`. Os dados ficam no volume `freelahub_db` e continuam lá na próxima subida. Para apagar tudo e começar do zero, use `docker compose down -v`.
+
+Para desenvolver fora do Docker, veja [`backend/README.md`](backend/README.md) e [`frontend/README.md`](frontend/README.md).
+
 ## Arquitetura (C4)
 Os diagramas são mantidos em Structurizr DSL no arquivo [`docs/c4/workspace.dsl`](docs/c4/workspace.dsl).
 
@@ -38,8 +58,8 @@ Os diagramas são mantidos em Structurizr DSL no arquivo [`docs/c4/workspace.dsl
 |---|---|---|
 | Contexto | [`docs/c4/contexto.png`](docs/c4/contexto.png) | Concluída |
 | Container | [`docs/c4/containers.png`](docs/c4/containers.png) | Concluída |
-| Componentes | [Ver todos](docs/c4/README.md#nível-3-componentes) | Aplicação Web, RF01, RF02, RF03, RF04, RF05 e RF07 concluídos. RF06 pendente |
-| Código | [Ver todos](docs/c4/README.md#nível-4-código) | Visão geral, RF01, RF02, RF03, RF04, RF05 e RF07 concluídos. RF06 pendente |
+| Componentes | [Ver todos](docs/c4/README.md#nível-3-componentes) | Aplicação Web, RF01, RF02, RF03, RF04, RF05, RF06 e RF07 concluídos |
+| Código | [Ver todos](docs/c4/README.md#nível-4-código) | Visão geral, RF01, RF02, RF03, RF04, RF05, RF06 e RF07 concluídos |
 
 Para visualizar o modelo no navegador, cole o conteúdo do `workspace.dsl` em [playground.structurizr.com](https://playground.structurizr.com). Para visualizar localmente com Docker:
 

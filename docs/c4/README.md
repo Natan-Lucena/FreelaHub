@@ -53,6 +53,10 @@ As setas vão de quem usa para quem é usado. O texto entre colchetes informa o 
 
 ![RF05: Aceite de proposta](componentes-rf05.png)
 
+### RF06: Pagamento
+
+![RF06: Pagamento](componentes-rf06.png)
+
 ## Nível 4: Código
 
 ### Visão geral da API Backend
@@ -71,12 +75,16 @@ Reúne o domínio, as portas e os adaptadores de saída de todas as fatias imple
 
 ### RF04 e RF07: Propostas e notificações
 
+Fonte em PlantUML: [`propostas-notificacoes.puml`](codigo/propostas-notificacoes.puml). Descrição das classes: [`propostas-notificacoes.md`](codigo/propostas-notificacoes.md).
+
 ![RF04 e RF07: Propostas e notificações](codigo/propostas-notificacoes.png)
 
 ### RF05: Aceite de proposta
 
 ![RF05: Aceite de proposta](codigo/aceite-de-proposta.png)
 
-## Pendente
+### RF06: Pagamento
 
-Os diagramas de Componentes e Código do RF06 (pagamento) entram com a fatia correspondente.
+Fonte em PlantUML: [`pagamentos.puml`](codigo/pagamentos.puml). Descrição das classes: [`pagamentos.md`](codigo/pagamentos.md).
+
+![RF06: Pagamento](codigo/pagamentos.png)

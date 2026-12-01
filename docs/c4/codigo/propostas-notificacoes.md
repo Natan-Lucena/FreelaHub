@@ -52,6 +52,10 @@ classDiagram
             <<interface>>
             +notificar(notificacao) void
         }
+        class UsuarioRepository {
+            <<interface>>
+            +buscarPorId(id) Usuario
+        }
     }
 
     namespace Adaptadores {
@@ -75,6 +79,7 @@ classDiagram
     EnviarProposta ..> Proposta : cria
     ListarPropostasDoProjeto --> ProjetoConsulta
     ListarPropostasDoProjeto --> PropostaRepository
+    ListarPropostasDoProjeto --> UsuarioRepository : nomes dos freelancers
 
     PostgresPropostaRepository ..|> PropostaRepository
     InMemoryPropostaRepository ..|> PropostaRepository

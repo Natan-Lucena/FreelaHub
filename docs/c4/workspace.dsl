@@ -34,7 +34,7 @@ workspace "FreelaHub: Marketplace de Freelancers" "Modelo C4 do trabalho final d
                 consoleNotification = component "ConsoleNotificationAdapter" "Implementa NotificationService registrando destinatário, assunto e corpo no console." "TypeScript" "RF04,AdaptadorSaida"
 
                 # Fatia RF05: aceite de proposta e contratos
-                contratoController = component "ContratoController" "Recebe POST /propostas/{id}/aceite, GET /contratos e GET /contratos/{id}." "Express Router" "RF05,AdaptadorEntrada"
+                contratoController = component "ContratoController" "Recebe POST /propostas/{id}/aceite, GET /contratos, GET /contratos/{id} e as rotas de pagamento do RF06." "Express Router" "RF05,RF06,RF06Codigo,AdaptadorEntrada"
                 aceitarProposta = component "AceitarProposta" "Caso de uso: aceita a proposta, recusa as demais, inicia o projeto e gera o contrato em uma transação." "TypeScript" "RF05,Aplicacao"
                 consultarContratos = component "ConsultarContratos" "Caso de uso: lista e detalha contratos do usuário participante." "TypeScript" "RF05,Aplicacao"
                 contrato = component "Contrato" "Entidade de domínio. Status: ATIVO ou CONCLUIDO." "TypeScript" "RF05,Dominio"
@@ -46,6 +46,17 @@ workspace "FreelaHub: Marketplace de Freelancers" "Modelo C4 do trabalho final d
                 postgresProjetoInicio = component "PostgresProjetoInicio" "Implementa ProjetoInicio com atualização condicional." "node-postgres" "RF05,AdaptadorSaida"
                 statusContrato = component "StatusContrato" "Enumeração: ATIVO e CONCLUIDO." "Tipo TypeScript" "RF05,Dominio,SomenteCodigo"
                 contratoJaConcluidoError = component "ContratoJaConcluidoError" "Erro lançado ao concluir um contrato já concluído." "Classe TypeScript" "RF05,Dominio,SomenteCodigo"
+
+                # Fatia RF06: pagamento em escrow
+                pagamento = component "Pagamento" "Entidade de domínio com ciclo PENDENTE -> RETIDO -> LIBERADO." "TypeScript" "RF06,RF06Codigo,Dominio"
+                realizarPagamento = component "RealizarPagamento" "Valida o cliente do contrato, cobra o valor acordado e retém o pagamento." "TypeScript" "RF06,RF06Codigo,Aplicacao"
+                liberarPagamento = component "LiberarPagamento" "Libera pagamento retido e conclui contrato e projeto em uma transação." "TypeScript" "RF06,RF06Codigo,Aplicacao"
+                consultarPagamento = component "ConsultarPagamento" "Consulta pagamento somente para participantes do contrato." "TypeScript" "RF06,RF06Codigo,Aplicacao"
+                pagamentoRepository = component "PagamentoRepository" "Porta de saída para persistência dos pagamentos." "Interface TypeScript" "RF06,RF06Codigo,Porta"
+                paymentGateway = component "PaymentGateway" "Porta de saída para cobrança e repasse." "Interface TypeScript" "RF06,RF06Codigo,Porta"
+                postgresPagamentoRepository = component "PostgresPagamentoRepository" "Implementa PagamentoRepository sobre a tabela pagamentos." "node-postgres" "RF06,RF06Codigo,AdaptadorSaida"
+                fakePaymentAdapter = component "FakePaymentAdapter" "Simula cobrança e repasse síncronos para a execução local." "TypeScript" "RF06,RF06Codigo,AdaptadorSaida"
+                statusPagamento = component "StatusPagamento" "Enumeração: PENDENTE, RETIDO e LIBERADO." "Tipo TypeScript" "RF06,RF06Codigo,Dominio,SomenteCodigo"
 
                 # Fatia RF01: adaptadores de entrada
                 usuariosController = component "UsuariosController" "POST /usuarios: converte a requisição em chamada ao caso de uso Cadastrar." "Express Router" "RF01,AdaptadorEntrada"
@@ -148,7 +159,7 @@ workspace "FreelaHub: Marketplace de Freelancers" "Modelo C4 do trabalho final d
         freelahub.webapp.clienteApi -> freelahub.api "Faz requisições" "JSON/HTTPS (REST) + JWT"
 
         # Relações da fatia RF05
-        freelahub.webapp.clienteApi -> freelahub.api.contratoController "Aceita propostas e consulta contratos" "JSON/HTTPS (REST) + JWT"
+        freelahub.webapp.clienteApi -> freelahub.api.contratoController "Aceita propostas, consulta contratos e realiza pagamentos" "JSON/HTTPS (REST) + JWT"
         freelahub.api.contratoController -> freelahub.api.authMiddleware "Protege as rotas"
         freelahub.api.contratoController -> freelahub.api.errorMiddleware "Encaminha erros"
         freelahub.api.contratoController -> freelahub.api.aceitarProposta "Executa"
@@ -174,6 +185,33 @@ workspace "FreelaHub: Marketplace de Freelancers" "Modelo C4 do trabalho final d
         freelahub.api.contratoJaConcluidoError -> freelahub.api.errosDominio "Especializa"
         freelahub.api.contratoRepository -> freelahub.api.contrato "Assinaturas usam"
         freelahub.api.contrato -> freelahub.api.proposta "Copia valor e prazo"
+
+        # Relações da fatia RF06
+        freelahub.api.contratoController -> freelahub.api.realizarPagamento "Inicia cobrança"
+        freelahub.api.contratoController -> freelahub.api.consultarPagamento "Executa"
+        freelahub.api.contratoController -> freelahub.api.liberarPagamento "Confirma entrega"
+        freelahub.api.realizarPagamento -> freelahub.api.pagamento
+        freelahub.api.realizarPagamento -> freelahub.api.contratoRepository "Consulta contrato e cliente"
+        freelahub.api.realizarPagamento -> freelahub.api.pagamentoRepository
+        freelahub.api.realizarPagamento -> freelahub.api.paymentGateway
+        freelahub.api.realizarPagamento -> freelahub.api.unidadeDeTrabalho "Executa em transação"
+        freelahub.api.consultarPagamento -> freelahub.api.contratoRepository "Verifica participação"
+        freelahub.api.consultarPagamento -> freelahub.api.pagamentoRepository "Consulta"
+        freelahub.api.liberarPagamento -> freelahub.api.pagamento
+        freelahub.api.liberarPagamento -> freelahub.api.contratoRepository "Conclui contrato"
+        freelahub.api.liberarPagamento -> freelahub.api.projetoRepository "Conclui projeto"
+        freelahub.api.liberarPagamento -> freelahub.api.pagamentoRepository
+        freelahub.api.liberarPagamento -> freelahub.api.paymentGateway
+        freelahub.api.liberarPagamento -> freelahub.api.unidadeDeTrabalho "Conclui em transação"
+        freelahub.api.liberarPagamento -> freelahub.api.notificationService "Notifica o freelancer"
+        freelahub.api.postgresPagamentoRepository -> freelahub.api.pagamentoRepository "Implementa"
+        freelahub.api.fakePaymentAdapter -> freelahub.api.paymentGateway "Implementa"
+        freelahub.api.postgresPagamentoRepository -> freelahub.db "Lê e grava pagamentos" "SQL"
+        freelahub.api.postgresPagamentoRepository -> freelahub.api.pagamento "Mapeia"
+        freelahub.api.pagamentoRepository -> freelahub.api.pagamento "Assinaturas usam"
+        freelahub.api.pagamento -> freelahub.api.statusPagamento "Possui um"
+        freelahub.api.pagamento -> freelahub.api.errosDominio "Lança"
+        freelahub.api.fakePaymentAdapter -> gatewayPagamento "Simula a integração local; substituível por adaptador real"
 
         # Relações da fatia RF01
         freelahub.webapp -> freelahub.api.usuariosController "Cadastra usuário" "JSON/HTTPS (REST)"
@@ -314,6 +352,26 @@ workspace "FreelaHub: Marketplace de Freelancers" "Modelo C4 do trabalho final d
             description "Visão de Código (C4 nível 4) da fatia RF04 e RF07: propostas e notificações."
         }
 
+        component freelahub.api "RF06_Componentes" {
+            title "Componentes (C4 nível 3): API Backend, Pagamento (RF06)"
+            include freelahub.api.contratoController freelahub.api.realizarPagamento freelahub.api.liberarPagamento freelahub.api.consultarPagamento
+            include freelahub.api.pagamento freelahub.api.pagamentoRepository freelahub.api.paymentGateway freelahub.api.notificationService
+            include freelahub.api.postgresPagamentoRepository freelahub.api.fakePaymentAdapter
+            include freelahub.api.authMiddleware freelahub.api.errorMiddleware
+            include freelahub.webapp freelahub.db gatewayPagamento
+            autolayout tb 400 150
+            description "Diagrama de Componentes (C4 nível 3) da fatia RF06: pagamento em escrow. O webhook do gateway faz parte da arquitetura alvo e não é implementado na versão simulada (ADR-006)."
+        }
+
+        component freelahub.api "RF06_Codigo" {
+            title "Código (C4 nível 4): Pagamento (RF06)"
+            include element.tag==RF06Codigo
+            include freelahub.api.errosDominio freelahub.api.contratoRepository freelahub.api.projetoRepository
+            include freelahub.api.unidadeDeTrabalho freelahub.api.contrato freelahub.api.projeto freelahub.api.notificationService
+            autolayout tb 400 300
+            description "Visão de Código (C4 nível 4) da fatia RF06: domínio, casos de uso, portas e adaptadores."
+        }
+
         component freelahub.api "RF01_Componentes" {
             title "Componentes (C4 nível 3): API Backend, Cadastro e Autenticação (RF01)"
             include element.tag==RF01
@@ -333,7 +391,7 @@ workspace "FreelaHub: Marketplace de Freelancers" "Modelo C4 do trabalho final d
             exclude freelahub.api.errosDominio
             exclude freelahub.api.contratoJaConcluidoError
             autolayout lr 300 100
-            description "Estrutura comum às fatias RF01, RF02, RF03, RF04, RF05 e RF07. Os casos de uso e os erros de domínio estão nas visões de código de cada fatia. RF06 pendente."
+            description "Estrutura comum às fatias RF01 a RF07. Os casos de uso e os erros de domínio estão nas visões de código de cada fatia."
         }
 
         component freelahub.api "RF01_Codigo" {

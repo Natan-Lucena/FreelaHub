@@ -1,0 +1,81 @@
+@startuml
+title <size:22>Diagrama de Código: Propostas e Notificações (RF04 e RF07)</size>
+skinparam defaultFontName Arial
+skinparam classAttributeIconSize 0
+hide empty members
+
+package "domain" {
+  enum StatusProposta {
+    PENDENTE
+    ACEITA
+    RECUSADA
+  }
+  class Proposta {
+    - id: string
+    - projetoId: string
+    - freelancerId: string
+    - valor: number
+    - prazoDias: number
+    - mensagem: string
+    - status: StatusProposta
+    - criadaEm: Date
+    + {static} criar(nova, agora): Proposta
+    + {static} restaurar(dados): Proposta
+    + aceitar(): void
+    + recusar(): void
+    + paraDados(): DadosProposta
+  }
+  Proposta --> StatusProposta
+}
+
+package "application" {
+  class EnviarProposta {
+    + executar(entrada): Promise<DadosProposta>
+  }
+  class ListarPropostasDoProjeto {
+    + executar(entrada): Promise<DadosProposta[]>
+  }
+  interface PropostaRepository {
+    + salvar(proposta): Promise<void>
+    + buscarPorId(id): Promise<Proposta | null>
+    + listarPorProjeto(projetoId): Promise<Proposta[]>
+    + existeDoFreelancerNoProjeto(projetoId, freelancerId): Promise<boolean>
+  }
+  interface ProjetoConsulta {
+    + buscarResumo(projetoId): Promise<ProjetoResumo | null>
+  }
+  interface NotificationService {
+    + notificar(notificacao): Promise<void>
+  }
+  interface UsuarioRepository {
+    + buscarPorId(id): Promise<Usuario | null>
+  }
+}
+
+package "adapters" {
+  class RotasDePropostas {
+    + POST /projetos/:id/propostas
+    + GET /projetos/:id/propostas
+  }
+  class PostgresPropostaRepository
+  class PostgresProjetoRepository
+  class ConsoleNotificationAdapter
+  class InMemoryPropostaRepository
+  class InMemoryNotificationService
+}
+
+RotasDePropostas --> EnviarProposta
+RotasDePropostas --> ListarPropostasDoProjeto
+EnviarProposta --> ProjetoConsulta
+EnviarProposta --> PropostaRepository
+EnviarProposta --> NotificationService : NOVA_PROPOSTA
+EnviarProposta ..> Proposta : cria
+ListarPropostasDoProjeto --> ProjetoConsulta
+ListarPropostasDoProjeto --> PropostaRepository
+ListarPropostasDoProjeto --> UsuarioRepository : nomes dos freelancers
+PostgresPropostaRepository ..|> PropostaRepository
+InMemoryPropostaRepository ..|> PropostaRepository
+PostgresProjetoRepository ..|> ProjetoConsulta
+ConsoleNotificationAdapter ..|> NotificationService
+InMemoryNotificationService ..|> NotificationService
+@enduml
