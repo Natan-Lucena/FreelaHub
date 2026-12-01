@@ -231,32 +231,32 @@ workspace "FreelaHub: Marketplace de Freelancers" "Modelo C4 do trabalho final d
         }
 
         image dominio "C4_Geral" {
-            image https://raw.githubusercontent.com/VictorVeras7/FreelaHub/main/docs/c4/codigo/geral.png
+            image codigo/geral.png
             title "C4 - Código: visão geral da API"
         }
 
         image ucUsuarios "C4_RF01" {
-            image https://raw.githubusercontent.com/VictorVeras7/FreelaHub/main/docs/c4/codigo/rf01-usuarios.png
+            image codigo/rf01-usuarios.png
             title "C4 - Código: Cadastro e Autenticação (RF01)"
         }
 
         image ucProjetos "C4_RF02_RF03" {
-            image https://raw.githubusercontent.com/VictorVeras7/FreelaHub/main/docs/c4/codigo/rf02-projetos.png
+            image codigo/rf02-projetos.png
             title "C4 - Código: Projetos (RF02 e RF03)"
         }
 
         image ucPropostas "C4_RF04_RF07" {
-            image https://raw.githubusercontent.com/VictorVeras7/FreelaHub/main/docs/c4/codigo/rf04-propostas.png
+            image codigo/rf04-propostas.png
             title "C4 - Código: Propostas e Notificações (RF04 e RF07)"
         }
 
         image ucContratos "C4_RF05" {
-            image https://raw.githubusercontent.com/VictorVeras7/FreelaHub/main/docs/c4/codigo/rf05-contratos.png
+            image codigo/rf05-contratos.png
             title "C4 - Código: Aceite de Proposta e Contratos (RF05)"
         }
 
         image ucPagamentos "C4_RF06" {
-            image https://raw.githubusercontent.com/VictorVeras7/FreelaHub/main/docs/c4/codigo/rf06-pagamentos.png
+            image codigo/rf06-pagamentos.png
             title "C4 - Código: Pagamento com Retenção (RF06)"
         }
 
