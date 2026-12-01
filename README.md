@@ -52,16 +52,18 @@ Para encerrar, use `docker compose down`. Os dados ficam no volume `freelahub_db
 Para desenvolver fora do Docker, veja [`backend/README.md`](backend/README.md) e [`frontend/README.md`](frontend/README.md).
 
 ## Arquitetura (C4)
-Os diagramas são mantidos em Structurizr DSL no arquivo [`docs/c4/workspace.dsl`](docs/c4/workspace.dsl).
+Os diagramas são mantidos em Structurizr DSL no arquivo [`docs/c4/workspace.dsl`](docs/c4/workspace.dsl). Os diagramas de código são diagramas de classes UML em PlantUML, em [`docs/c4/codigo`](docs/c4/codigo). Todos estão reunidos em [`docs/c4/README.md`](docs/c4/README.md).
 
-| Visão | Imagem | Situação |
-|---|---|---|
-| Contexto | [`docs/c4/contexto.png`](docs/c4/contexto.png) | Concluída |
-| Container | [`docs/c4/containers.png`](docs/c4/containers.png) | Concluída |
-| Componentes | [Ver todos](docs/c4/README.md#nível-3-componentes) | Aplicação Web e um diagrama por fatia (RF01 a RF07) |
-| Código | [Ver](docs/c4/README.md#nível-4-código) | Visão geral e um exemplo detalhado (RF05, aceite de proposta) |
+| Nível | Diagramas |
+|---|---|
+| C1. Contexto | [`contexto.png`](docs/c4/contexto.png) |
+| C2. Containers | [`containers.png`](docs/c4/containers.png) |
+| C3. Componentes | [API Backend](docs/c4/componentes-api.png), organizada pela Arquitetura Hexagonal, e [Aplicação Web](docs/c4/componentes-web.png) |
+| C4. Código | [Visão geral](docs/c4/codigo/geral.png) e um diagrama por fatia: [RF01](docs/c4/codigo/rf01-usuarios.png), [RF02 e RF03](docs/c4/codigo/rf02-projetos.png), [RF04 e RF07](docs/c4/codigo/rf04-propostas.png), [RF05](docs/c4/codigo/rf05-contratos.png) e [RF06](docs/c4/codigo/rf06-pagamentos.png) |
 
-Para visualizar o modelo no navegador, cole o conteúdo do `workspace.dsl` em [playground.structurizr.com](https://playground.structurizr.com). Para visualizar localmente com Docker:
+No Structurizr, o duplo clique desce um nível: FreelaHub no C1 abre o C2, a API Backend no C2 abre o C3 da API, e cada caixa "Casos de Uso" no C3 abre o C4 da sua fatia.
+
+Para ver todos os níveis, incluindo os diagramas de código, rode o Structurizr localmente com Docker (o [playground.structurizr.com](https://playground.structurizr.com) mostra só do C1 ao C3, porque não carrega as imagens do C4):
 
 ```bash
 cd docs/c4
