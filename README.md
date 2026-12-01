@@ -58,17 +58,17 @@ Os diagramas são mantidos em Structurizr DSL no arquivo [`docs/c4/workspace.dsl
 |---|---|---|
 | Contexto | [`docs/c4/contexto.png`](docs/c4/contexto.png) | Concluída |
 | Container | [`docs/c4/containers.png`](docs/c4/containers.png) | Concluída |
-| Componentes | [Ver todos](docs/c4/README.md#nível-3-componentes) | Aplicação Web, RF01, RF02, RF03, RF04, RF05, RF06 e RF07 concluídos |
-| Código | [Ver todos](docs/c4/README.md#nível-4-código) | Visão geral, RF01, RF02, RF03, RF04, RF05, RF06 e RF07 concluídos |
+| Componentes | [Ver todos](docs/c4/README.md#nível-3-componentes) | Aplicação Web e um diagrama por fatia (RF01 a RF07) |
+| Código | [Ver](docs/c4/README.md#nível-4-código) | Visão geral e um exemplo detalhado (RF05, aceite de proposta) |
 
 Para visualizar o modelo no navegador, cole o conteúdo do `workspace.dsl` em [playground.structurizr.com](https://playground.structurizr.com). Para visualizar localmente com Docker:
 
 ```bash
 cd docs/c4
-docker run -it --rm -p 8080:8080 -v "$(pwd)":/usr/local/structurizr structurizr/structurizr local
+docker run -it --rm -p 8081:8080 -v "$(pwd)":/usr/local/structurizr structurizr/structurizr local
 ```
 
-Em seguida, acesse http://localhost:8080.
+Em seguida, acesse http://localhost:8081 (a porta 8080 fica com a Aplicação Web do Docker Compose).
 
 ## Equipe e divisão das atividades
 A divisão foi feita por fatias verticais do fluxo principal. Cada integrante implementa a sua fatia em todas as camadas do hexágono (entidade de domínio, caso de uso, porta, adaptador e tela) e registra a decisão arquitetural relacionada a ela. O acompanhamento das tarefas é feito pelas [Issues](https://github.com/VictorVeras7/FreelaHub/issues) do repositório.

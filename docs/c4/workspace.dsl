@@ -34,7 +34,7 @@ workspace "FreelaHub: Marketplace de Freelancers" "Modelo C4 do trabalho final d
                 consoleNotification = component "ConsoleNotificationAdapter" "Implementa NotificationService registrando destinatário, assunto e corpo no console." "TypeScript" "RF04,AdaptadorSaida"
 
                 # Fatia RF05: aceite de proposta e contratos
-                contratoController = component "ContratoController" "Recebe POST /propostas/{id}/aceite, GET /contratos, GET /contratos/{id} e as rotas de pagamento do RF06." "Express Router" "RF05,RF06,RF06Codigo,AdaptadorEntrada"
+                contratoController = component "ContratoController" "Recebe POST /propostas/{id}/aceite, GET /contratos, GET /contratos/{id} e as rotas de pagamento do RF06." "Express Router" "RF05,RF06,AdaptadorEntrada"
                 aceitarProposta = component "AceitarProposta" "Caso de uso: aceita a proposta, recusa as demais, inicia o projeto e gera o contrato em uma transação." "TypeScript" "RF05,Aplicacao"
                 consultarContratos = component "ConsultarContratos" "Caso de uso: lista e detalha contratos do usuário participante." "TypeScript" "RF05,Aplicacao"
                 contrato = component "Contrato" "Entidade de domínio. Status: ATIVO ou CONCLUIDO." "TypeScript" "RF05,Dominio"
@@ -48,15 +48,15 @@ workspace "FreelaHub: Marketplace de Freelancers" "Modelo C4 do trabalho final d
                 contratoJaConcluidoError = component "ContratoJaConcluidoError" "Erro lançado ao concluir um contrato já concluído." "Classe TypeScript" "RF05,Dominio,SomenteCodigo"
 
                 # Fatia RF06: pagamento em escrow
-                pagamento = component "Pagamento" "Entidade de domínio com ciclo PENDENTE -> RETIDO -> LIBERADO." "TypeScript" "RF06,RF06Codigo,Dominio"
-                realizarPagamento = component "RealizarPagamento" "Valida o cliente do contrato, cobra o valor acordado e retém o pagamento." "TypeScript" "RF06,RF06Codigo,Aplicacao"
-                liberarPagamento = component "LiberarPagamento" "Libera pagamento retido e conclui contrato e projeto em uma transação." "TypeScript" "RF06,RF06Codigo,Aplicacao"
-                consultarPagamento = component "ConsultarPagamento" "Consulta pagamento somente para participantes do contrato." "TypeScript" "RF06,RF06Codigo,Aplicacao"
-                pagamentoRepository = component "PagamentoRepository" "Porta de saída para persistência dos pagamentos." "Interface TypeScript" "RF06,RF06Codigo,Porta"
-                paymentGateway = component "PaymentGateway" "Porta de saída para cobrança e repasse." "Interface TypeScript" "RF06,RF06Codigo,Porta"
-                postgresPagamentoRepository = component "PostgresPagamentoRepository" "Implementa PagamentoRepository sobre a tabela pagamentos." "node-postgres" "RF06,RF06Codigo,AdaptadorSaida"
-                fakePaymentAdapter = component "FakePaymentAdapter" "Simula cobrança e repasse síncronos para a execução local." "TypeScript" "RF06,RF06Codigo,AdaptadorSaida"
-                statusPagamento = component "StatusPagamento" "Enumeração: PENDENTE, RETIDO e LIBERADO." "Tipo TypeScript" "RF06,RF06Codigo,Dominio,SomenteCodigo"
+                pagamento = component "Pagamento" "Entidade de domínio com ciclo PENDENTE -> RETIDO -> LIBERADO." "TypeScript" "RF06,Dominio"
+                realizarPagamento = component "RealizarPagamento" "Valida o cliente do contrato, cobra o valor acordado e retém o pagamento." "TypeScript" "RF06,Aplicacao"
+                liberarPagamento = component "LiberarPagamento" "Libera pagamento retido e conclui contrato e projeto em uma transação." "TypeScript" "RF06,Aplicacao"
+                consultarPagamento = component "ConsultarPagamento" "Consulta pagamento somente para participantes do contrato." "TypeScript" "RF06,Aplicacao"
+                pagamentoRepository = component "PagamentoRepository" "Porta de saída para persistência dos pagamentos." "Interface TypeScript" "RF06,Porta"
+                paymentGateway = component "PaymentGateway" "Porta de saída para cobrança e repasse." "Interface TypeScript" "RF06,Porta"
+                postgresPagamentoRepository = component "PostgresPagamentoRepository" "Implementa PagamentoRepository sobre a tabela pagamentos." "node-postgres" "RF06,AdaptadorSaida"
+                fakePaymentAdapter = component "FakePaymentAdapter" "Simula cobrança e repasse síncronos para a execução local." "TypeScript" "RF06,AdaptadorSaida"
+                statusPagamento = component "StatusPagamento" "Enumeração: PENDENTE, RETIDO e LIBERADO." "Tipo TypeScript" "RF06,Dominio,SomenteCodigo"
 
                 # Fatia RF01: adaptadores de entrada
                 usuariosController = component "UsuariosController" "POST /usuarios: converte a requisição em chamada ao caso de uso Cadastrar." "Express Router" "RF01,AdaptadorEntrada"
@@ -65,45 +65,45 @@ workspace "FreelaHub: Marketplace de Freelancers" "Modelo C4 do trabalho final d
                 errorMiddleware = component "ErrorMiddleware" "Mapeia erros de domínio para 400, 401, 403, 404 e 409 com mensagem em JSON." "Express Middleware" "RF01,AdaptadorEntrada"
 
                 # Fatia RF01: aplicação
-                cadastrar = component "Cadastrar" "Caso de uso: cadastra Cliente ou Freelancer, com e-mail único e senha em hash." "TypeScript" "RF01,Aplicacao,Codigo"
-                autenticar = component "Autenticar" "Caso de uso: valida as credenciais e emite o token de acesso." "TypeScript" "RF01,Aplicacao,Codigo"
-                usuarioRepository = component "UsuarioRepository" "Porta de saída: buscarPorEmail, buscarPorId e incluir." "Interface TypeScript" "RF01,Porta,Codigo"
-                tokenService = component "TokenService" "Porta de saída: emitir e verificar token." "Interface TypeScript" "RF01,Porta,Codigo"
-                senhaHasher = component "SenhaHasher" "Porta de saída: gerar e comparar hash de senha." "Interface TypeScript" "RF01,Porta,Codigo"
+                cadastrar = component "Cadastrar" "Caso de uso: cadastra Cliente ou Freelancer, com e-mail único e senha em hash." "TypeScript" "RF01,Aplicacao"
+                autenticar = component "Autenticar" "Caso de uso: valida as credenciais e emite o token de acesso." "TypeScript" "RF01,Aplicacao"
+                usuarioRepository = component "UsuarioRepository" "Porta de saída: buscarPorEmail, buscarPorId e incluir." "Interface TypeScript" "RF01,Porta"
+                tokenService = component "TokenService" "Porta de saída: emitir e verificar token." "Interface TypeScript" "RF01,Porta"
+                senhaHasher = component "SenhaHasher" "Porta de saída: gerar e comparar hash de senha." "Interface TypeScript" "RF01,Porta"
 
                 # Fatia RF01: domínio (visão de Código)
-                usuario = component "Usuario" "Entidade com id, nome, email, senhaHash e um único perfil (RN01)." "Classe TypeScript" "RF01,Dominio,Codigo,SomenteCodigo"
-                perfilUsuario = component "PerfilUsuario" "Enumeração: CLIENTE, FREELANCER e ADMINISTRADOR." "Tipo TypeScript" "RF01,Dominio,Codigo,SomenteCodigo"
-                errosDominio = component "ErroDominio" "Classe base de ErroValidacao, ErroNaoAutenticado, ErroSemPermissao, ErroNaoEncontrado e ErroConflito." "Classes TypeScript" "RF01,Dominio,Codigo,SomenteCodigo"
+                usuario = component "Usuario" "Entidade com id, nome, email, senhaHash e um único perfil (RN01)." "Classe TypeScript" "RF01,Dominio,SomenteCodigo"
+                perfilUsuario = component "PerfilUsuario" "Enumeração: CLIENTE, FREELANCER e ADMINISTRADOR." "Tipo TypeScript" "RF01,Dominio,SomenteCodigo"
+                errosDominio = component "ErroDominio" "Classe base de ErroValidacao, ErroNaoAutenticado, ErroSemPermissao, ErroNaoEncontrado e ErroConflito." "Classes TypeScript" "RF01,Dominio,SomenteCodigo"
 
                 # Fatia RF01: adaptadores de saída
-                postgresUsuarioRepository = component "PostgresUsuarioRepository" "Persiste usuários no PostgreSQL." "node-postgres" "RF01,AdaptadorSaida,Codigo"
+                postgresUsuarioRepository = component "PostgresUsuarioRepository" "Persiste usuários no PostgreSQL." "node-postgres" "RF01,AdaptadorSaida"
                 seedAdministrador = component "SeedAdministrador" "Carga inicial idempotente do Administrador." "node-postgres" "RF01,AdaptadorSaida"
-                jwtTokenService = component "JwtTokenService" "Emite e verifica JWT HS256, com expiração configurável (padrão: 1 hora)." "jsonwebtoken" "RF01,AdaptadorSaida,Codigo"
-                bcryptSenhaHasher = component "BcryptSenhaHasher" "Gera e compara hashes bcrypt." "bcryptjs" "RF01,AdaptadorSaida,Codigo"
+                jwtTokenService = component "JwtTokenService" "Emite e verifica JWT HS256, com expiração configurável (padrão: 1 hora)." "jsonwebtoken" "RF01,AdaptadorSaida"
+                bcryptSenhaHasher = component "BcryptSenhaHasher" "Gera e compara hashes bcrypt." "bcryptjs" "RF01,AdaptadorSaida"
 
                 # Fatia RF02 e RF03: projetos
-                rotasProjetos = component "Rotas de Projetos" "POST e GET /projetos, GET /projetos/meus, GET /projetos/{id} e POST /projetos/{id}/cancelamento." "Express Router" "RF02,AdaptadorEntrada,RF02Codigo"
-                publicarProjeto = component "PublicarProjeto" "Caso de uso: somente Cliente publica; o projeto nasce ABERTO (RF02)." "TypeScript" "RF02,Aplicacao,RF02Codigo"
-                cancelarProjeto = component "CancelarProjeto" "Caso de uso: o dono cancela projeto ABERTO e as propostas PENDENTES viram RECUSADA (RF02, RN07)." "TypeScript" "RF02,Aplicacao,RF02Codigo"
-                listarProjetos = component "ListarProjetos" "Caso de uso: lista somente projetos ABERTO, com filtros de habilidade e faixa de orçamento (RF03)." "TypeScript" "RF02,Aplicacao,RF02Codigo"
-                listarMeusProjetos = component "ListarMeusProjetos" "Caso de uso: projetos do cliente autenticado, em qualquer status." "TypeScript" "RF02,Aplicacao,RF02Codigo"
-                obterProjeto = component "ObterProjeto" "Caso de uso: detalhe de um projeto pelo id (RF03)." "TypeScript" "RF02,Aplicacao,RF02Codigo"
-                projetoRepository = component "ProjetoRepository" "Porta de saída: salvar, buscarPorId, listarAbertos e listarPorCliente." "Interface TypeScript" "RF02,Porta,RF02Codigo"
-                postgresProjetoRepository = component "PostgresProjetoRepository" "Implementa ProjetoRepository e ProjetoConsulta sobre a tabela projetos." "node-postgres" "RF02,AdaptadorSaida,RF02Codigo"
-                inMemoryProjetoRepository = component "InMemoryProjetoRepository" "Implementa ProjetoRepository e ProjetoConsulta em memória, para os testes sem banco (RNF07)." "TypeScript" "RF02,AdaptadorSaida,RF02Codigo,SomenteCodigo"
+                rotasProjetos = component "Rotas de Projetos" "POST e GET /projetos, GET /projetos/meus, GET /projetos/{id} e POST /projetos/{id}/cancelamento." "Express Router" "RF02,AdaptadorEntrada"
+                publicarProjeto = component "PublicarProjeto" "Caso de uso: somente Cliente publica; o projeto nasce ABERTO (RF02)." "TypeScript" "RF02,Aplicacao"
+                cancelarProjeto = component "CancelarProjeto" "Caso de uso: o dono cancela projeto ABERTO e as propostas PENDENTES viram RECUSADA (RF02, RN07)." "TypeScript" "RF02,Aplicacao"
+                listarProjetos = component "ListarProjetos" "Caso de uso: lista somente projetos ABERTO, com filtros de habilidade e faixa de orçamento (RF03)." "TypeScript" "RF02,Aplicacao"
+                listarMeusProjetos = component "ListarMeusProjetos" "Caso de uso: projetos do cliente autenticado, em qualquer status." "TypeScript" "RF02,Aplicacao"
+                obterProjeto = component "ObterProjeto" "Caso de uso: detalhe de um projeto pelo id (RF03)." "TypeScript" "RF02,Aplicacao"
+                projetoRepository = component "ProjetoRepository" "Porta de saída: salvar, buscarPorId, listarAbertos e listarPorCliente." "Interface TypeScript" "RF02,Porta"
+                postgresProjetoRepository = component "PostgresProjetoRepository" "Implementa ProjetoRepository e ProjetoConsulta sobre a tabela projetos." "node-postgres" "RF02,AdaptadorSaida"
+                inMemoryProjetoRepository = component "InMemoryProjetoRepository" "Implementa ProjetoRepository e ProjetoConsulta em memória, para os testes sem banco (RNF07)." "TypeScript" "RF02,AdaptadorSaida,SomenteCodigo"
 
                 # Fatia RF02 e RF03: domínio (visão de Código)
-                projeto = component "Projeto" "Entidade com cliente, título, descrição, orçamento, prazo desejado, habilidades e status. Transições: cancelar, iniciar e concluir." "Classe TypeScript" "RF02,Dominio,RF02Codigo,SomenteCodigo"
-                statusProjeto = component "StatusProjeto" "Enumeração: ABERTO, EM_ANDAMENTO, CONCLUIDO e CANCELADO." "Tipo TypeScript" "RF02,Dominio,RF02Codigo,SomenteCodigo"
+                projeto = component "Projeto" "Entidade com cliente, título, descrição, orçamento, prazo desejado, habilidades e status. Transições: cancelar, iniciar e concluir." "Classe TypeScript" "RF02,Dominio,SomenteCodigo"
+                statusProjeto = component "StatusProjeto" "Enumeração: ABERTO, EM_ANDAMENTO, CONCLUIDO e CANCELADO." "Tipo TypeScript" "RF02,Dominio,SomenteCodigo"
             }
             db = container "Banco de Dados" "Armazena usuários, projetos, propostas, contratos e pagamentos." "PostgreSQL" "Database"
         }
 
         # Relações no nível de contexto
-        cliente -> freelahub "Publica projetos, avalia propostas e paga freelancers"
-        freelancer -> freelahub "Busca projetos, envia propostas e entrega trabalhos"
-        admin -> freelahub "Modera a plataforma"
+        cliente -> freelahub "Publica projetos, avalia propostas e paga freelancers" "Navegador web (HTTPS)"
+        freelancer -> freelahub "Busca projetos, envia propostas e entrega trabalhos" "Navegador web (HTTPS)"
+        admin -> freelahub "Modera a plataforma" "Navegador web (HTTPS)"
         freelahub -> gatewayPagamento "Solicita cobranças e repasses" "HTTPS/REST"
         freelahub -> servicoEmail "Envia notificações" "HTTPS/REST"
         gatewayPagamento -> freelahub "Confirma status de pagamento" "Webhook HTTPS"
@@ -122,170 +122,170 @@ workspace "FreelaHub: Marketplace de Freelancers" "Modelo C4 do trabalho final d
 
         # Relações no nível de componente: propostas e notificações
         freelahub.webapp -> freelahub.api.rotasPropostas "Envia e consulta propostas" "JSON/HTTPS (REST) + JWT"
-        freelahub.api.rotasPropostas -> freelahub.api.enviarProposta "Executa"
-        freelahub.api.rotasPropostas -> freelahub.api.listarPropostas "Executa"
-        freelahub.api.enviarProposta -> freelahub.api.proposta "Cria"
-        freelahub.api.enviarProposta -> freelahub.api.projetoConsulta "Consulta status e dono do projeto"
-        freelahub.api.enviarProposta -> freelahub.api.propostaRepository "Verifica duplicidade e salva"
-        freelahub.api.enviarProposta -> freelahub.api.notificationService "Notifica nova proposta"
-        freelahub.api.listarPropostas -> freelahub.api.projetoConsulta "Verifica o dono do projeto"
-        freelahub.api.listarPropostas -> freelahub.api.propostaRepository "Lista por projeto"
-        freelahub.api.listarPropostas -> freelahub.api.usuarioRepository "Lê o nome do freelancer"
-        freelahub.api.rotasPropostas -> freelahub.api.authMiddleware "Exige token"
-        freelahub.api.rotasPropostas -> freelahub.api.errorMiddleware "Encaminha erros"
-        freelahub.api.proposta -> freelahub.api.statusProposta "Possui um"
-        freelahub.api.proposta -> freelahub.api.errosDominio "Lança"
-        freelahub.api.propostaRepository -> freelahub.api.proposta "Assinaturas usam"
-        freelahub.api.postgresPropostaRepository -> freelahub.api.proposta "Mapeia"
-        freelahub.api.postgresPropostaRepository -> freelahub.api.propostaRepository "Implementa"
-        freelahub.api.consoleNotification -> freelahub.api.notificationService "Implementa"
+        freelahub.api.rotasPropostas -> freelahub.api.enviarProposta "Executa" "Chamada de método"
+        freelahub.api.rotasPropostas -> freelahub.api.listarPropostas "Executa" "Chamada de método"
+        freelahub.api.enviarProposta -> freelahub.api.proposta "Cria" "Chamada de método"
+        freelahub.api.enviarProposta -> freelahub.api.projetoConsulta "Consulta status e dono do projeto" "Chamada de método"
+        freelahub.api.enviarProposta -> freelahub.api.propostaRepository "Verifica duplicidade e salva" "Chamada de método"
+        freelahub.api.enviarProposta -> freelahub.api.notificationService "Notifica nova proposta" "Chamada de método"
+        freelahub.api.listarPropostas -> freelahub.api.projetoConsulta "Verifica o dono do projeto" "Chamada de método"
+        freelahub.api.listarPropostas -> freelahub.api.propostaRepository "Lista por projeto" "Chamada de método"
+        freelahub.api.listarPropostas -> freelahub.api.usuarioRepository "Lê o nome do freelancer" "Chamada de método"
+        freelahub.api.rotasPropostas -> freelahub.api.authMiddleware "Exige token" "Middleware Express"
+        freelahub.api.rotasPropostas -> freelahub.api.errorMiddleware "Encaminha erros" "Exceção TypeScript"
+        freelahub.api.proposta -> freelahub.api.statusProposta "Possui um" "Tipo TypeScript"
+        freelahub.api.proposta -> freelahub.api.errosDominio "Lança" "Exceção TypeScript"
+        freelahub.api.propostaRepository -> freelahub.api.proposta "Assinaturas usam" "Tipo TypeScript"
+        freelahub.api.postgresPropostaRepository -> freelahub.api.proposta "Mapeia" "Tipo TypeScript"
+        freelahub.api.postgresPropostaRepository -> freelahub.api.propostaRepository "Implementa" "Implementação de interface"
+        freelahub.api.consoleNotification -> freelahub.api.notificationService "Implementa" "Implementação de interface"
         freelahub.api.postgresPropostaRepository -> freelahub.db "Lê e grava propostas" "SQL"
-        freelahub.api.consoleNotification -> servicoEmail "Simula o envio (mensagem registrada no console)"
+        freelahub.api.consoleNotification -> servicoEmail "Simula o envio (mensagem registrada no console)" "Chamada em processo (simulado)"
 
         # Relações da Aplicação Web
         cliente -> freelahub.webapp.paginasProjetos "Publica e acompanha projetos" "HTTPS"
         freelancer -> freelahub.webapp.paginasProjetos "Busca projetos" "HTTPS"
-        freelahub.webapp.roteamento -> freelahub.webapp.sessao "Consulta perfil e token"
-        freelahub.webapp.roteamento -> freelahub.webapp.paginasAutenticacao "Renderiza"
-        freelahub.webapp.roteamento -> freelahub.webapp.paginasProjetos "Renderiza"
-        freelahub.webapp.roteamento -> freelahub.webapp.paginasPropostas "Renderiza"
-        freelahub.webapp.roteamento -> freelahub.webapp.paginasContratos "Renderiza"
-        freelahub.webapp.paginasAutenticacao -> freelahub.webapp.sessao "Inicia e encerra a sessão"
-        freelahub.webapp.paginasAutenticacao -> freelahub.webapp.clienteApi "Usa"
-        freelahub.webapp.paginasProjetos -> freelahub.webapp.clienteApi "Usa"
-        freelahub.webapp.paginasPropostas -> freelahub.webapp.clienteApi "Usa"
-        freelahub.webapp.paginasContratos -> freelahub.webapp.clienteApi "Usa"
-        freelahub.webapp.clienteApi -> freelahub.webapp.sessao "Obtém o token"
+        freelahub.webapp.roteamento -> freelahub.webapp.sessao "Consulta perfil e token" "React"
+        freelahub.webapp.roteamento -> freelahub.webapp.paginasAutenticacao "Renderiza" "React"
+        freelahub.webapp.roteamento -> freelahub.webapp.paginasProjetos "Renderiza" "React"
+        freelahub.webapp.roteamento -> freelahub.webapp.paginasPropostas "Renderiza" "React"
+        freelahub.webapp.roteamento -> freelahub.webapp.paginasContratos "Renderiza" "React"
+        freelahub.webapp.paginasAutenticacao -> freelahub.webapp.sessao "Inicia e encerra a sessão" "React"
+        freelahub.webapp.paginasAutenticacao -> freelahub.webapp.clienteApi "Chama as portas da API por recurso" "Hooks React (TanStack Query)"
+        freelahub.webapp.paginasProjetos -> freelahub.webapp.clienteApi "Chama as portas da API por recurso" "Hooks React (TanStack Query)"
+        freelahub.webapp.paginasPropostas -> freelahub.webapp.clienteApi "Chama as portas da API por recurso" "Hooks React (TanStack Query)"
+        freelahub.webapp.paginasContratos -> freelahub.webapp.clienteApi "Chama as portas da API por recurso" "Hooks React (TanStack Query)"
+        freelahub.webapp.clienteApi -> freelahub.webapp.sessao "Obtém o token" "React"
         freelahub.webapp.clienteApi -> freelahub.api "Faz requisições" "JSON/HTTPS (REST) + JWT"
 
         # Relações da fatia RF05
         freelahub.webapp.clienteApi -> freelahub.api.contratoController "Aceita propostas, consulta contratos e realiza pagamentos" "JSON/HTTPS (REST) + JWT"
-        freelahub.api.contratoController -> freelahub.api.authMiddleware "Protege as rotas"
-        freelahub.api.contratoController -> freelahub.api.errorMiddleware "Encaminha erros"
-        freelahub.api.contratoController -> freelahub.api.aceitarProposta "Executa"
-        freelahub.api.contratoController -> freelahub.api.consultarContratos "Executa"
-        freelahub.api.aceitarProposta -> freelahub.api.contrato "Gera"
-        freelahub.api.aceitarProposta -> freelahub.api.proposta "Aceita e recusa"
-        freelahub.api.aceitarProposta -> freelahub.api.contratoRepository "Salva o contrato"
-        freelahub.api.aceitarProposta -> freelahub.api.unidadeDeTrabalho "Executa em transação"
-        freelahub.api.aceitarProposta -> freelahub.api.propostaRepository "Atualiza propostas"
-        freelahub.api.aceitarProposta -> freelahub.api.projetoConsulta "Consulta dono e status"
-        freelahub.api.aceitarProposta -> freelahub.api.projetoInicio "Inicia o projeto"
-        freelahub.api.aceitarProposta -> freelahub.api.notificationService "Notifica freelancers"
-        freelahub.api.consultarContratos -> freelahub.api.contratoRepository "Consulta"
-        freelahub.api.postgresContratoRepository -> freelahub.api.contratoRepository "Implementa"
-        freelahub.api.postgresUnidadeDeTrabalho -> freelahub.api.unidadeDeTrabalho "Implementa"
-        freelahub.api.postgresProjetoInicio -> freelahub.api.projetoInicio "Implementa"
+        freelahub.api.contratoController -> freelahub.api.authMiddleware "Protege as rotas" "Middleware Express"
+        freelahub.api.contratoController -> freelahub.api.errorMiddleware "Encaminha erros" "Exceção TypeScript"
+        freelahub.api.contratoController -> freelahub.api.aceitarProposta "Executa" "Chamada de método"
+        freelahub.api.contratoController -> freelahub.api.consultarContratos "Executa" "Chamada de método"
+        freelahub.api.aceitarProposta -> freelahub.api.contrato "Gera" "Chamada de método"
+        freelahub.api.aceitarProposta -> freelahub.api.proposta "Aceita e recusa" "Chamada de método"
+        freelahub.api.aceitarProposta -> freelahub.api.contratoRepository "Salva o contrato" "Chamada de método"
+        freelahub.api.aceitarProposta -> freelahub.api.unidadeDeTrabalho "Executa em transação" "Chamada de método"
+        freelahub.api.aceitarProposta -> freelahub.api.propostaRepository "Atualiza propostas" "Chamada de método"
+        freelahub.api.aceitarProposta -> freelahub.api.projetoConsulta "Consulta dono e status" "Chamada de método"
+        freelahub.api.aceitarProposta -> freelahub.api.projetoInicio "Inicia o projeto" "Chamada de método"
+        freelahub.api.aceitarProposta -> freelahub.api.notificationService "Notifica freelancers" "Chamada de método"
+        freelahub.api.consultarContratos -> freelahub.api.contratoRepository "Consulta" "Chamada de método"
+        freelahub.api.postgresContratoRepository -> freelahub.api.contratoRepository "Implementa" "Implementação de interface"
+        freelahub.api.postgresUnidadeDeTrabalho -> freelahub.api.unidadeDeTrabalho "Implementa" "Implementação de interface"
+        freelahub.api.postgresProjetoInicio -> freelahub.api.projetoInicio "Implementa" "Implementação de interface"
         freelahub.api.postgresContratoRepository -> freelahub.db "Lê e grava contratos" "SQL"
         freelahub.api.postgresUnidadeDeTrabalho -> freelahub.db "Controla transações" "SQL"
         freelahub.api.postgresProjetoInicio -> freelahub.db "Atualiza o status do projeto" "SQL"
-        freelahub.api.contrato -> freelahub.api.statusContrato "Possui um"
-        freelahub.api.contrato -> freelahub.api.contratoJaConcluidoError "Lança"
-        freelahub.api.contrato -> freelahub.api.errosDominio "Lança"
-        freelahub.api.contratoJaConcluidoError -> freelahub.api.errosDominio "Especializa"
-        freelahub.api.contratoRepository -> freelahub.api.contrato "Assinaturas usam"
-        freelahub.api.contrato -> freelahub.api.proposta "Copia valor e prazo"
+        freelahub.api.contrato -> freelahub.api.statusContrato "Possui um" "Tipo TypeScript"
+        freelahub.api.contrato -> freelahub.api.contratoJaConcluidoError "Lança" "Exceção TypeScript"
+        freelahub.api.contrato -> freelahub.api.errosDominio "Lança" "Exceção TypeScript"
+        freelahub.api.contratoJaConcluidoError -> freelahub.api.errosDominio "Especializa" "Exceção TypeScript"
+        freelahub.api.contratoRepository -> freelahub.api.contrato "Assinaturas usam" "Tipo TypeScript"
+        freelahub.api.contrato -> freelahub.api.proposta "Copia valor e prazo" "Tipo TypeScript"
 
         # Relações da fatia RF06
-        freelahub.api.contratoController -> freelahub.api.realizarPagamento "Inicia cobrança"
-        freelahub.api.contratoController -> freelahub.api.consultarPagamento "Executa"
-        freelahub.api.contratoController -> freelahub.api.liberarPagamento "Confirma entrega"
-        freelahub.api.realizarPagamento -> freelahub.api.pagamento
-        freelahub.api.realizarPagamento -> freelahub.api.contratoRepository "Consulta contrato e cliente"
-        freelahub.api.realizarPagamento -> freelahub.api.pagamentoRepository
-        freelahub.api.realizarPagamento -> freelahub.api.paymentGateway
-        freelahub.api.realizarPagamento -> freelahub.api.unidadeDeTrabalho "Executa em transação"
-        freelahub.api.consultarPagamento -> freelahub.api.contratoRepository "Verifica participação"
-        freelahub.api.consultarPagamento -> freelahub.api.pagamentoRepository "Consulta"
-        freelahub.api.liberarPagamento -> freelahub.api.pagamento
-        freelahub.api.liberarPagamento -> freelahub.api.contratoRepository "Conclui contrato"
-        freelahub.api.liberarPagamento -> freelahub.api.projetoRepository "Conclui projeto"
-        freelahub.api.liberarPagamento -> freelahub.api.pagamentoRepository
-        freelahub.api.liberarPagamento -> freelahub.api.paymentGateway
-        freelahub.api.liberarPagamento -> freelahub.api.unidadeDeTrabalho "Conclui em transação"
-        freelahub.api.liberarPagamento -> freelahub.api.notificationService "Notifica o freelancer"
-        freelahub.api.postgresPagamentoRepository -> freelahub.api.pagamentoRepository "Implementa"
-        freelahub.api.fakePaymentAdapter -> freelahub.api.paymentGateway "Implementa"
+        freelahub.api.contratoController -> freelahub.api.realizarPagamento "Inicia cobrança" "Chamada de método"
+        freelahub.api.contratoController -> freelahub.api.consultarPagamento "Executa" "Chamada de método"
+        freelahub.api.contratoController -> freelahub.api.liberarPagamento "Confirma entrega" "Chamada de método"
+        freelahub.api.realizarPagamento -> freelahub.api.pagamento "Cria e retém" "Chamada de método"
+        freelahub.api.realizarPagamento -> freelahub.api.contratoRepository "Consulta contrato e cliente" "Chamada de método"
+        freelahub.api.realizarPagamento -> freelahub.api.pagamentoRepository "Busca e salva o pagamento" "Chamada de método"
+        freelahub.api.realizarPagamento -> freelahub.api.paymentGateway "Cobra o valor do contrato" "Chamada de método"
+        freelahub.api.realizarPagamento -> freelahub.api.unidadeDeTrabalho "Executa em transação" "Chamada de método"
+        freelahub.api.consultarPagamento -> freelahub.api.contratoRepository "Verifica participação" "Chamada de método"
+        freelahub.api.consultarPagamento -> freelahub.api.pagamentoRepository "Consulta" "Chamada de método"
+        freelahub.api.liberarPagamento -> freelahub.api.pagamento "Libera" "Chamada de método"
+        freelahub.api.liberarPagamento -> freelahub.api.contratoRepository "Conclui contrato" "Chamada de método"
+        freelahub.api.liberarPagamento -> freelahub.api.projetoRepository "Conclui projeto" "Chamada de método"
+        freelahub.api.liberarPagamento -> freelahub.api.pagamentoRepository "Busca e salva o pagamento" "Chamada de método"
+        freelahub.api.liberarPagamento -> freelahub.api.paymentGateway "Repassa ao freelancer" "Chamada de método"
+        freelahub.api.liberarPagamento -> freelahub.api.unidadeDeTrabalho "Conclui em transação" "Chamada de método"
+        freelahub.api.liberarPagamento -> freelahub.api.notificationService "Notifica o freelancer" "Chamada de método"
+        freelahub.api.postgresPagamentoRepository -> freelahub.api.pagamentoRepository "Implementa" "Implementação de interface"
+        freelahub.api.fakePaymentAdapter -> freelahub.api.paymentGateway "Implementa" "Implementação de interface"
         freelahub.api.postgresPagamentoRepository -> freelahub.db "Lê e grava pagamentos" "SQL"
-        freelahub.api.postgresPagamentoRepository -> freelahub.api.pagamento "Mapeia"
-        freelahub.api.pagamentoRepository -> freelahub.api.pagamento "Assinaturas usam"
-        freelahub.api.pagamento -> freelahub.api.statusPagamento "Possui um"
-        freelahub.api.pagamento -> freelahub.api.errosDominio "Lança"
-        freelahub.api.fakePaymentAdapter -> gatewayPagamento "Simula a integração local; substituível por adaptador real"
+        freelahub.api.postgresPagamentoRepository -> freelahub.api.pagamento "Mapeia" "Tipo TypeScript"
+        freelahub.api.pagamentoRepository -> freelahub.api.pagamento "Assinaturas usam" "Tipo TypeScript"
+        freelahub.api.pagamento -> freelahub.api.statusPagamento "Possui um" "Tipo TypeScript"
+        freelahub.api.pagamento -> freelahub.api.errosDominio "Lança" "Exceção TypeScript"
+        freelahub.api.fakePaymentAdapter -> gatewayPagamento "Simula a integração local; substituível por adaptador real" "Chamada em processo (simulado)"
 
         # Relações da fatia RF01
         freelahub.webapp -> freelahub.api.usuariosController "Cadastra usuário" "JSON/HTTPS (REST)"
         freelahub.webapp -> freelahub.api.sessoesController "Faz login" "JSON/HTTPS (REST)"
-        freelahub.api.usuariosController -> freelahub.api.cadastrar "Chama"
-        freelahub.api.sessoesController -> freelahub.api.autenticar "Chama"
-        freelahub.api.authMiddleware -> freelahub.api.tokenService "Verifica token"
-        freelahub.api.usuariosController -> freelahub.api.errorMiddleware "Encaminha erros"
-        freelahub.api.sessoesController -> freelahub.api.errorMiddleware "Encaminha erros"
-        freelahub.api.authMiddleware -> freelahub.api.errorMiddleware "Encaminha erros"
-        freelahub.api.cadastrar -> freelahub.api.usuarioRepository "Consulta e inclui usuário"
-        freelahub.api.cadastrar -> freelahub.api.senhaHasher "Gera hash"
-        freelahub.api.cadastrar -> freelahub.api.usuario "Valida e cria"
-        freelahub.api.autenticar -> freelahub.api.usuarioRepository "Busca por e-mail"
-        freelahub.api.autenticar -> freelahub.api.senhaHasher "Compara hash"
-        freelahub.api.autenticar -> freelahub.api.tokenService "Emite token"
-        freelahub.api.usuario -> freelahub.api.perfilUsuario "Possui um"
-        freelahub.api.usuario -> freelahub.api.errosDominio "Lança"
-        freelahub.api.cadastrar -> freelahub.api.errosDominio "Lança"
-        freelahub.api.autenticar -> freelahub.api.errosDominio "Lança"
-        freelahub.api.usuarioRepository -> freelahub.api.usuario "Assinaturas usam"
-        freelahub.api.tokenService -> freelahub.api.perfilUsuario "Assinaturas usam"
-        freelahub.api.postgresUsuarioRepository -> freelahub.api.usuarioRepository "Implementa"
-        freelahub.api.postgresUsuarioRepository -> freelahub.api.usuario "Mapeia"
-        freelahub.api.jwtTokenService -> freelahub.api.tokenService "Implementa"
-        freelahub.api.bcryptSenhaHasher -> freelahub.api.senhaHasher "Implementa"
-        freelahub.api.seedAdministrador -> freelahub.api.senhaHasher "Gera hash"
-        freelahub.api.seedAdministrador -> freelahub.api.usuario "Valida"
-        freelahub.api.cadastrar -> freelahub.api.perfilUsuario "Valida o perfil"
-        freelahub.api.autenticar -> freelahub.api.usuario "Usa regras de e-mail e senha"
-        freelahub.api.autenticar -> freelahub.api.cadastrar "Reusa a conversão para UsuarioPublico"
-        freelahub.api.authMiddleware -> freelahub.api.errosDominio "Cria"
-        freelahub.api.authMiddleware -> freelahub.api.perfilUsuario "Compara o perfil"
-        freelahub.api.errorMiddleware -> freelahub.api.errosDominio "Converte em resposta HTTP"
-        freelahub.api.jwtTokenService -> freelahub.api.errosDominio "Lança"
-        freelahub.api.jwtTokenService -> freelahub.api.perfilUsuario "Valida o perfil do token"
-        freelahub.api.postgresUsuarioRepository -> freelahub.api.errosDominio "Lança"
-        freelahub.api.postgresUsuarioRepository -> freelahub.api.perfilUsuario "Tipa o perfil lido"
-        freelahub.api.seedAdministrador -> freelahub.api.perfilUsuario "Usa ADMINISTRADOR"
+        freelahub.api.usuariosController -> freelahub.api.cadastrar "Chama" "Chamada de método"
+        freelahub.api.sessoesController -> freelahub.api.autenticar "Chama" "Chamada de método"
+        freelahub.api.authMiddleware -> freelahub.api.tokenService "Verifica token" "Chamada de método"
+        freelahub.api.usuariosController -> freelahub.api.errorMiddleware "Encaminha erros" "Exceção TypeScript"
+        freelahub.api.sessoesController -> freelahub.api.errorMiddleware "Encaminha erros" "Exceção TypeScript"
+        freelahub.api.authMiddleware -> freelahub.api.errorMiddleware "Encaminha erros" "Exceção TypeScript"
+        freelahub.api.cadastrar -> freelahub.api.usuarioRepository "Consulta e inclui usuário" "Chamada de método"
+        freelahub.api.cadastrar -> freelahub.api.senhaHasher "Gera hash" "Chamada de método"
+        freelahub.api.cadastrar -> freelahub.api.usuario "Valida e cria" "Chamada de método"
+        freelahub.api.autenticar -> freelahub.api.usuarioRepository "Busca por e-mail" "Chamada de método"
+        freelahub.api.autenticar -> freelahub.api.senhaHasher "Compara hash" "Chamada de método"
+        freelahub.api.autenticar -> freelahub.api.tokenService "Emite token" "Chamada de método"
+        freelahub.api.usuario -> freelahub.api.perfilUsuario "Possui um" "Tipo TypeScript"
+        freelahub.api.usuario -> freelahub.api.errosDominio "Lança" "Exceção TypeScript"
+        freelahub.api.cadastrar -> freelahub.api.errosDominio "Lança" "Exceção TypeScript"
+        freelahub.api.autenticar -> freelahub.api.errosDominio "Lança" "Exceção TypeScript"
+        freelahub.api.usuarioRepository -> freelahub.api.usuario "Assinaturas usam" "Tipo TypeScript"
+        freelahub.api.tokenService -> freelahub.api.perfilUsuario "Assinaturas usam" "Tipo TypeScript"
+        freelahub.api.postgresUsuarioRepository -> freelahub.api.usuarioRepository "Implementa" "Implementação de interface"
+        freelahub.api.postgresUsuarioRepository -> freelahub.api.usuario "Mapeia" "Tipo TypeScript"
+        freelahub.api.jwtTokenService -> freelahub.api.tokenService "Implementa" "Implementação de interface"
+        freelahub.api.bcryptSenhaHasher -> freelahub.api.senhaHasher "Implementa" "Implementação de interface"
+        freelahub.api.seedAdministrador -> freelahub.api.senhaHasher "Gera hash" "Chamada de método"
+        freelahub.api.seedAdministrador -> freelahub.api.usuario "Valida" "Chamada de método"
+        freelahub.api.cadastrar -> freelahub.api.perfilUsuario "Valida o perfil" "Tipo TypeScript"
+        freelahub.api.autenticar -> freelahub.api.usuario "Usa regras de e-mail e senha" "Chamada de método"
+        freelahub.api.autenticar -> freelahub.api.cadastrar "Reusa a conversão para UsuarioPublico" "Chamada de método"
+        freelahub.api.authMiddleware -> freelahub.api.errosDominio "Cria" "Exceção TypeScript"
+        freelahub.api.authMiddleware -> freelahub.api.perfilUsuario "Compara o perfil" "Tipo TypeScript"
+        freelahub.api.errorMiddleware -> freelahub.api.errosDominio "Converte em resposta HTTP" "Exceção TypeScript"
+        freelahub.api.jwtTokenService -> freelahub.api.errosDominio "Lança" "Exceção TypeScript"
+        freelahub.api.jwtTokenService -> freelahub.api.perfilUsuario "Valida o perfil do token" "Tipo TypeScript"
+        freelahub.api.postgresUsuarioRepository -> freelahub.api.errosDominio "Lança" "Exceção TypeScript"
+        freelahub.api.postgresUsuarioRepository -> freelahub.api.perfilUsuario "Tipa o perfil lido" "Tipo TypeScript"
+        freelahub.api.seedAdministrador -> freelahub.api.perfilUsuario "Usa ADMINISTRADOR" "Tipo TypeScript"
         freelahub.api.postgresUsuarioRepository -> freelahub.db "Lê e grava usuários" "SQL"
         freelahub.api.seedAdministrador -> freelahub.db "Insere Administrador" "SQL"
 
         # Relações da fatia RF02 e RF03
         freelahub.webapp.clienteApi -> freelahub.api.rotasProjetos "Publica, lista, detalha e cancela projetos" "JSON/HTTPS (REST) + JWT"
-        freelahub.api.rotasProjetos -> freelahub.api.authMiddleware "Exige token"
-        freelahub.api.rotasProjetos -> freelahub.api.errorMiddleware "Encaminha erros"
-        freelahub.api.rotasProjetos -> freelahub.api.publicarProjeto "Executa"
-        freelahub.api.rotasProjetos -> freelahub.api.cancelarProjeto "Executa"
-        freelahub.api.rotasProjetos -> freelahub.api.listarProjetos "Executa"
-        freelahub.api.rotasProjetos -> freelahub.api.listarMeusProjetos "Executa"
-        freelahub.api.rotasProjetos -> freelahub.api.obterProjeto "Executa"
-        freelahub.api.publicarProjeto -> freelahub.api.projeto "Cria"
-        freelahub.api.publicarProjeto -> freelahub.api.projetoRepository "Salva"
-        freelahub.api.cancelarProjeto -> freelahub.api.projeto "Cancela"
-        freelahub.api.cancelarProjeto -> freelahub.api.projetoRepository "Busca e salva"
-        freelahub.api.cancelarProjeto -> freelahub.api.propostaRepository "Recusa as propostas pendentes"
-        freelahub.api.cancelarProjeto -> freelahub.api.unidadeDeTrabalho "Grava projeto e propostas em uma transação"
-        freelahub.api.listarProjetos -> freelahub.api.projetoRepository "Lista abertos com filtros"
-        freelahub.api.listarMeusProjetos -> freelahub.api.projetoRepository "Lista por cliente"
-        freelahub.api.obterProjeto -> freelahub.api.projetoRepository "Busca por id"
-        freelahub.api.publicarProjeto -> freelahub.api.usuarioRepository "Lê o nome do cliente"
-        freelahub.api.cancelarProjeto -> freelahub.api.usuarioRepository "Lê o nome do cliente"
-        freelahub.api.listarProjetos -> freelahub.api.usuarioRepository "Lê o nome do cliente"
-        freelahub.api.listarMeusProjetos -> freelahub.api.usuarioRepository "Lê o nome do cliente"
-        freelahub.api.obterProjeto -> freelahub.api.usuarioRepository "Lê o nome do cliente"
-        freelahub.api.projeto -> freelahub.api.statusProjeto "Possui um"
-        freelahub.api.projeto -> freelahub.api.errosDominio "Lança"
-        freelahub.api.projetoRepository -> freelahub.api.projeto "Assinaturas usam"
-        freelahub.api.postgresProjetoRepository -> freelahub.api.projetoRepository "Implementa"
-        freelahub.api.postgresProjetoRepository -> freelahub.api.projetoConsulta "Implementa"
-        freelahub.api.postgresProjetoRepository -> freelahub.api.projeto "Mapeia"
+        freelahub.api.rotasProjetos -> freelahub.api.authMiddleware "Exige token" "Middleware Express"
+        freelahub.api.rotasProjetos -> freelahub.api.errorMiddleware "Encaminha erros" "Exceção TypeScript"
+        freelahub.api.rotasProjetos -> freelahub.api.publicarProjeto "Executa" "Chamada de método"
+        freelahub.api.rotasProjetos -> freelahub.api.cancelarProjeto "Executa" "Chamada de método"
+        freelahub.api.rotasProjetos -> freelahub.api.listarProjetos "Executa" "Chamada de método"
+        freelahub.api.rotasProjetos -> freelahub.api.listarMeusProjetos "Executa" "Chamada de método"
+        freelahub.api.rotasProjetos -> freelahub.api.obterProjeto "Executa" "Chamada de método"
+        freelahub.api.publicarProjeto -> freelahub.api.projeto "Cria" "Chamada de método"
+        freelahub.api.publicarProjeto -> freelahub.api.projetoRepository "Salva" "Chamada de método"
+        freelahub.api.cancelarProjeto -> freelahub.api.projeto "Cancela" "Chamada de método"
+        freelahub.api.cancelarProjeto -> freelahub.api.projetoRepository "Busca e salva" "Chamada de método"
+        freelahub.api.cancelarProjeto -> freelahub.api.propostaRepository "Recusa as propostas pendentes" "Chamada de método"
+        freelahub.api.cancelarProjeto -> freelahub.api.unidadeDeTrabalho "Grava projeto e propostas em uma transação" "Chamada de método"
+        freelahub.api.listarProjetos -> freelahub.api.projetoRepository "Lista abertos com filtros" "Chamada de método"
+        freelahub.api.listarMeusProjetos -> freelahub.api.projetoRepository "Lista por cliente" "Chamada de método"
+        freelahub.api.obterProjeto -> freelahub.api.projetoRepository "Busca por id" "Chamada de método"
+        freelahub.api.publicarProjeto -> freelahub.api.usuarioRepository "Lê o nome do cliente" "Chamada de método"
+        freelahub.api.cancelarProjeto -> freelahub.api.usuarioRepository "Lê o nome do cliente" "Chamada de método"
+        freelahub.api.listarProjetos -> freelahub.api.usuarioRepository "Lê o nome do cliente" "Chamada de método"
+        freelahub.api.listarMeusProjetos -> freelahub.api.usuarioRepository "Lê o nome do cliente" "Chamada de método"
+        freelahub.api.obterProjeto -> freelahub.api.usuarioRepository "Lê o nome do cliente" "Chamada de método"
+        freelahub.api.projeto -> freelahub.api.statusProjeto "Possui um" "Tipo TypeScript"
+        freelahub.api.projeto -> freelahub.api.errosDominio "Lança" "Exceção TypeScript"
+        freelahub.api.projetoRepository -> freelahub.api.projeto "Assinaturas usam" "Tipo TypeScript"
+        freelahub.api.postgresProjetoRepository -> freelahub.api.projetoRepository "Implementa" "Implementação de interface"
+        freelahub.api.postgresProjetoRepository -> freelahub.api.projetoConsulta "Implementa" "Implementação de interface"
+        freelahub.api.postgresProjetoRepository -> freelahub.api.projeto "Mapeia" "Tipo TypeScript"
         freelahub.api.postgresProjetoRepository -> freelahub.db "Lê e grava projetos" "SQL"
-        freelahub.api.inMemoryProjetoRepository -> freelahub.api.projetoRepository "Implementa"
-        freelahub.api.inMemoryProjetoRepository -> freelahub.api.projetoConsulta "Implementa"
+        freelahub.api.inMemoryProjetoRepository -> freelahub.api.projetoRepository "Implementa" "Implementação de interface"
+        freelahub.api.inMemoryProjetoRepository -> freelahub.api.projetoConsulta "Implementa" "Implementação de interface"
     }
 
     views {
@@ -305,7 +305,7 @@ workspace "FreelaHub: Marketplace de Freelancers" "Modelo C4 do trabalho final d
             description "Diagrama de Containers (C4 nível 2) do FreelaHub."
         }
 
-        component freelahub.api "Componentes-Propostas" {
+        component freelahub.api "RF04_Componentes" {
             title "Componentes (C4 nível 3): API Backend, Propostas e Notificações (RF04 e RF07)"
             include freelahub.webapp freelahub.db servicoEmail
             include freelahub.api.rotasPropostas freelahub.api.enviarProposta freelahub.api.listarPropostas freelahub.api.proposta
@@ -335,22 +335,13 @@ workspace "FreelaHub: Marketplace de Freelancers" "Modelo C4 do trabalho final d
         }
 
         component freelahub.api "RF05_Codigo" {
-            title "Código (C4 nível 4): Aceite de Proposta e Contratos (RF05)"
+            title "Código (C4 nível 4): exemplo detalhado, Aceite de Proposta e Contratos (RF05)"
             include element.tag==RF05
-            include freelahub.api.proposta freelahub.api.propostaRepository freelahub.api.projetoConsulta freelahub.api.notificationService
+            include freelahub.api.proposta freelahub.api.propostaRepository freelahub.api.projetoConsulta freelahub.api.notificationService freelahub.api.errosDominio
             autolayout tb 400 300
-            description "Visão de Código (C4 nível 4) da fatia RF05: aceite de proposta e contratos."
+            description "Exemplo detalhado de nível 4: o aceite de proposta é a parte mais crítica do fluxo, porque altera proposta, projeto e contrato em uma única transação."
         }
 
-        component freelahub.api "RF04_Codigo" {
-            title "Código (C4 nível 4): Propostas e Notificações (RF04 e RF07)"
-            include freelahub.api.rotasPropostas freelahub.api.enviarProposta freelahub.api.listarPropostas freelahub.api.proposta
-            include freelahub.api.propostaRepository freelahub.api.projetoConsulta freelahub.api.notificationService
-            include freelahub.api.postgresPropostaRepository freelahub.api.postgresProjetoRepository freelahub.api.consoleNotification
-            include freelahub.api.statusProposta freelahub.api.errosDominio freelahub.api.usuarioRepository
-            autolayout lr 300 100
-            description "Visão de Código (C4 nível 4) da fatia RF04 e RF07: propostas e notificações."
-        }
 
         component freelahub.api "RF06_Componentes" {
             title "Componentes (C4 nível 3): API Backend, Pagamento (RF06)"
@@ -363,14 +354,6 @@ workspace "FreelaHub: Marketplace de Freelancers" "Modelo C4 do trabalho final d
             description "Diagrama de Componentes (C4 nível 3) da fatia RF06: pagamento em escrow. O webhook do gateway faz parte da arquitetura alvo e não é implementado na versão simulada (ADR-006)."
         }
 
-        component freelahub.api "RF06_Codigo" {
-            title "Código (C4 nível 4): Pagamento (RF06)"
-            include element.tag==RF06Codigo
-            include freelahub.api.errosDominio freelahub.api.contratoRepository freelahub.api.projetoRepository
-            include freelahub.api.unidadeDeTrabalho freelahub.api.contrato freelahub.api.projeto freelahub.api.notificationService
-            autolayout tb 400 300
-            description "Visão de Código (C4 nível 4) da fatia RF06: domínio, casos de uso, portas e adaptadores."
-        }
 
         component freelahub.api "RF01_Componentes" {
             title "Componentes (C4 nível 3): API Backend, Cadastro e Autenticação (RF01)"
@@ -391,15 +374,9 @@ workspace "FreelaHub: Marketplace de Freelancers" "Modelo C4 do trabalho final d
             exclude freelahub.api.errosDominio
             exclude freelahub.api.contratoJaConcluidoError
             autolayout lr 300 100
-            description "Estrutura comum às fatias RF01 a RF07. Os casos de uso e os erros de domínio estão nas visões de código de cada fatia."
+            description "Domínio, portas e adaptadores de saída de todas as fatias (RF01 a RF07). Os casos de uso aparecem nos diagramas de Componentes, e o RF05 tem o exemplo detalhado de nível 4."
         }
 
-        component freelahub.api "RF01_Codigo" {
-            title "Código (C4 nível 4): Cadastro e Autenticação (RF01)"
-            include element.tag==Codigo
-            autolayout lr 400 300
-            description "Visão de Código (C4 nível 4) da fatia RF01: classes de domínio, casos de uso, portas e adaptadores."
-        }
 
         component freelahub.api "RF02_Componentes" {
             title "Componentes (C4 nível 3): API Backend, Projetos (RF02 e RF03)"
@@ -412,13 +389,6 @@ workspace "FreelaHub: Marketplace de Freelancers" "Modelo C4 do trabalho final d
             description "Diagrama de Componentes (C4 nível 3) da API: fatia de projetos (RF02 e RF03)."
         }
 
-        component freelahub.api "RF02_Codigo" {
-            title "Código (C4 nível 4): Projetos (RF02 e RF03)"
-            include element.tag==RF02Codigo
-            include freelahub.api.errosDominio freelahub.api.usuarioRepository freelahub.api.propostaRepository freelahub.api.projetoConsulta freelahub.api.unidadeDeTrabalho
-            autolayout tb 400 150
-            description "Visão de Código (C4 nível 4) da fatia RF02/RF03: classe Projeto, enum de status, casos de uso, porta e adaptadores."
-        }
 
         styles {
             element "Person" {
@@ -471,6 +441,15 @@ workspace "FreelaHub: Marketplace de Freelancers" "Modelo C4 do trabalho final d
             }
             element "Browser" {
                 shape WebBrowser
+            }
+            # Caixas (boundaries) do sistema e dos containers: nome visível em azul escuro.
+            element "Boundary" {
+                color #0b4884
+                strokeWidth 2
+            }
+            relationship "Relationship" {
+                color #555555
+                thickness 2
             }
         }
     }
