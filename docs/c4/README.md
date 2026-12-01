@@ -6,10 +6,10 @@ Todos os diagramas do projeto, do nível mais geral ao mais detalhado. A fonte �
 |---|---|
 | 1. Contexto | `Contexto` |
 | 2. Containers | `Containers` |
-| 3. Componentes | `ComponentesWeb`, `RF01_Componentes`, `RF02_Componentes`, `RF04_Componentes`, `RF05_Componentes` e `RF06_Componentes` |
-| 4. Código | `Codigo_Geral` e um exemplo detalhado: `RF05_Codigo` |
+| 3. Componentes | Gerais: `ComponentesWeb` e `Componentes_Geral`. Por fatia: `RF01_Componentes`, `RF02_Componentes`, `RF04_Componentes`, `RF05_Componentes` e `RF06_Componentes` |
+| 4. Código | Gerais: `Codigo_Completo` e `Codigo_Geral` (resumo). Exemplo detalhado: `RF05_Codigo` |
 
-O nível 4 é opcional no C4 e serve para as partes mais críticas. Por isso há uma visão geral e um único exemplo detalhado: o aceite de proposta (RF05), que altera proposta, projeto e contrato em uma única transação.
+O nível 4 é opcional no C4 e serve para as partes mais críticas. Por isso há uma visão completa, um resumo e um único exemplo detalhado: o aceite de proposta (RF05), que altera proposta, projeto e contrato em uma única transação.
 
 Regras seguidas no modelo:
 - Cada container é declarado dentro do sistema FreelaHub e cada componente dentro do seu container, para aparecerem dentro da caixa (boundary) correta.
@@ -30,6 +30,7 @@ Regras seguidas no modelo:
 | Porta | Amarelo, com cantos arredondados |
 | Domínio | Verde |
 | Adaptador de saída | Cinza-claro |
+| Área da visão geral de Componentes | Azul bem claro (middlewares), azul (negócio) ou cinza-claro (saída) |
 
 As setas vão de quem usa para quem é usado. O texto entre colchetes informa o tipo e a tecnologia. Cada imagem traz a sua legenda logo abaixo do diagrama.
 
@@ -50,6 +51,12 @@ As setas vão de quem usa para quem é usado. O texto entre colchetes informa o 
 ### Aplicação Web
 
 ![Aplicação Web](componentes-web.png)
+
+### Visão geral da API Backend
+
+Visão `Componentes_Geral`: mostra todas as funcionalidades da API, do RF01 ao RF07. Cada caixa reúne as classes de uma área, para facilitar a leitura. As áreas não são pastas do código; as classes estão nos diagramas por fatia e na visão completa de Código.
+
+![Visão geral dos componentes da API Backend](componentes-geral.png)
 
 ### RF01: Cadastro e autenticação
 
@@ -73,7 +80,13 @@ As setas vão de quem usa para quem é usado. O texto entre colchetes informa o 
 
 ## Nível 4: Código
 
-### Visão geral da API Backend
+### Visão completa da API Backend
+
+Visão `Codigo_Completo`: reúne as rotas, os middlewares, os casos de uso, as portas, os adaptadores e o domínio. As subclasses de erro estão agrupadas em `ErroDominio`, exceto `ContratoJaConcluidoError`. Os adaptadores de teste, os tipos de dados e os arquivos auxiliares não aparecem. Como há muitas classes, prefira esta imagem e use o zoom: no Structurizr, o layout automático faz várias setas passarem sobre as caixas.
+
+![Visão completa do código da API Backend](codigo/completo.png)
+
+### Resumo da estrutura da API Backend
 
 Reúne o domínio, as portas e os adaptadores de saída de todas as fatias (visão `Codigo_Geral`). Os casos de uso aparecem nos diagramas de Componentes. Ficam de fora o `SeedAdministrador`, os adaptadores em memória usados nos testes e os erros de domínio.
 
