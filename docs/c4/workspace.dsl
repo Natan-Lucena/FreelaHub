@@ -18,6 +18,7 @@ workspace "FreelaHub: Marketplace de Freelancers" "Modelo C4 do trabalho final d
                 paginasProjetos = component "Páginas de Projetos" "Projetos abertos, detalhe, novo projeto e meus projetos." "React"
                 paginasPropostas = component "Páginas de Propostas" "Envio de proposta e propostas recebidas." "React"
                 paginasContratos = component "Páginas de Contratos" "Contratos, pagamento e confirmação de entrega." "React"
+                paginaInicial = component "Página Inicial" "Apresenta a plataforma e leva ao login e ao cadastro." "React"
                 clienteApi = component "Cliente da API" "Portas por recurso com adaptadores HTTP e simulado." "TypeScript + fetch"
             }
             api = container "API Backend" "Regras de negócio do marketplace, organizada em Arquitetura Hexagonal (domínio + portas + adaptadores)." "Node.js + Express + TypeScript" {
@@ -96,6 +97,19 @@ workspace "FreelaHub: Marketplace de Freelancers" "Modelo C4 do trabalho final d
                 # Fatia RF02 e RF03: domínio (visão de Código)
                 projeto = component "Projeto" "Entidade com cliente, título, descrição, orçamento, prazo desejado, habilidades e status. Transições: cancelar, iniciar e concluir." "Classe TypeScript" "RF02,Dominio,SomenteCodigo"
                 statusProjeto = component "StatusProjeto" "Enumeração: ABERTO, EM_ANDAMENTO, CONCLUIDO e CANCELADO." "Tipo TypeScript" "RF02,Dominio,SomenteCodigo"
+
+                # Visão geral de Componentes: cada área reúne as classes detalhadas nas fatias acima
+                areaAcesso = component "Segurança de Acesso" "Middlewares que validam o token e o perfil nas rotas protegidas." "Express Middleware" "Area,Area de Middleware"
+                areaErros = component "Tratamento de Erros" "Middleware que converte erros de domínio em respostas HTTP padronizadas." "Express Middleware" "Area,Area de Middleware"
+                areaUsuarios = component "Usuários e Autenticação" "RF01: cadastro, login e carga inicial do Administrador." "Express Router + TypeScript" "Area,Area de Negocio"
+                areaProjetos = component "Projetos" "RF02 e RF03: publicar, cancelar, listar com filtros e detalhar projetos." "Express Router + TypeScript" "Area,Area de Negocio"
+                areaPropostas = component "Propostas" "RF04 e RF05: enviar proposta e ver as propostas recebidas." "Express Router + TypeScript" "Area,Area de Negocio"
+                areaContratos = component "Contratos" "RF05: aceitar proposta, gerar e consultar contratos." "Express Router + TypeScript" "Area,Area de Negocio"
+                areaPagamentos = component "Pagamentos" "RF06: pagar com retenção, consultar e liberar após a entrega." "Express Router + TypeScript" "Area,Area de Negocio"
+                areaSeguranca = component "Token e Senha" "Adaptadores que emitem e verificam JWT e geram hash de senha." "jsonwebtoken + bcryptjs" "Area,Area de Saida"
+                areaPersistencia = component "Persistência" "Repositórios e transações que implementam as portas de dados." "node-postgres" "Area,Area de Saida"
+                areaNotificacoes = component "Notificações" "RF07: adaptador que simula e-mails, registrando-os no console." "TypeScript" "Area,Area de Saida"
+                areaGateway = component "Pagamento Simulado" "RF06: adaptador que simula a cobrança e o repasse." "TypeScript" "Area,Area de Saida"
             }
             db = container "Banco de Dados" "Armazena usuários, projetos, propostas, contratos e pagamentos." "PostgreSQL" "Database"
         }
@@ -143,10 +157,13 @@ workspace "FreelaHub: Marketplace de Freelancers" "Modelo C4 do trabalho final d
         freelahub.api.consoleNotification -> servicoEmail "Simula o envio (mensagem registrada no console)" "Chamada em processo (simulado)"
 
         # Relações da Aplicação Web
-        cliente -> freelahub.webapp.paginasProjetos "Publica e acompanha projetos" "HTTPS"
-        freelancer -> freelahub.webapp.paginasProjetos "Busca projetos" "HTTPS"
+        cliente -> freelahub.webapp.roteamento "Publica projetos, avalia propostas, paga e confirma entregas" "HTTPS"
+        freelancer -> freelahub.webapp.roteamento "Busca projetos, envia propostas e acompanha contratos" "HTTPS"
+        admin -> freelahub.webapp.roteamento "Entra no sistema (moderação prevista no RF10)" "HTTPS"
         freelahub.webapp.roteamento -> freelahub.webapp.sessao "Consulta perfil e token" "React"
         freelahub.webapp.roteamento -> freelahub.webapp.paginasAutenticacao "Renderiza" "React"
+        freelahub.webapp.roteamento -> freelahub.webapp.paginaInicial "Renderiza" "React"
+        freelahub.webapp.paginaInicial -> freelahub.webapp.sessao "Consulta e encerra a sessão" "React"
         freelahub.webapp.roteamento -> freelahub.webapp.paginasProjetos "Renderiza" "React"
         freelahub.webapp.roteamento -> freelahub.webapp.paginasPropostas "Renderiza" "React"
         freelahub.webapp.roteamento -> freelahub.webapp.paginasContratos "Renderiza" "React"
@@ -286,6 +303,68 @@ workspace "FreelaHub: Marketplace de Freelancers" "Modelo C4 do trabalho final d
         freelahub.api.postgresProjetoRepository -> freelahub.db "Lê e grava projetos" "SQL"
         freelahub.api.inMemoryProjetoRepository -> freelahub.api.projetoRepository "Implementa" "Implementação de interface"
         freelahub.api.inMemoryProjetoRepository -> freelahub.api.projetoConsulta "Implementa" "Implementação de interface"
+
+        # Relações conferidas com os imports do código
+        freelahub.api.aceitarProposta -> freelahub.api.errosDominio "Lança" "Exceção TypeScript"
+        freelahub.api.cancelarProjeto -> freelahub.api.errosDominio "Lança" "Exceção TypeScript"
+        freelahub.api.consultarContratos -> freelahub.api.errosDominio "Lança" "Exceção TypeScript"
+        freelahub.api.consultarPagamento -> freelahub.api.errosDominio "Lança" "Exceção TypeScript"
+        freelahub.api.enviarProposta -> freelahub.api.errosDominio "Lança" "Exceção TypeScript"
+        freelahub.api.liberarPagamento -> freelahub.api.errosDominio "Lança" "Exceção TypeScript"
+        freelahub.api.listarMeusProjetos -> freelahub.api.errosDominio "Lança" "Exceção TypeScript"
+        freelahub.api.listarProjetos -> freelahub.api.errosDominio "Lança" "Exceção TypeScript"
+        freelahub.api.listarPropostas -> freelahub.api.errosDominio "Lança" "Exceção TypeScript"
+        freelahub.api.obterProjeto -> freelahub.api.errosDominio "Lança" "Exceção TypeScript"
+        freelahub.api.postgresContratoRepository -> freelahub.api.errosDominio "Lança" "Exceção TypeScript"
+        freelahub.api.postgresPagamentoRepository -> freelahub.api.errosDominio "Lança" "Exceção TypeScript"
+        freelahub.api.postgresProjetoInicio -> freelahub.api.errosDominio "Lança" "Exceção TypeScript"
+        freelahub.api.postgresProjetoRepository -> freelahub.api.errosDominio "Lança" "Exceção TypeScript"
+        freelahub.api.postgresPropostaRepository -> freelahub.api.errosDominio "Lança" "Exceção TypeScript"
+        freelahub.api.publicarProjeto -> freelahub.api.errosDominio "Lança" "Exceção TypeScript"
+        freelahub.api.realizarPagamento -> freelahub.api.errosDominio "Lança" "Exceção TypeScript"
+        freelahub.api.consultarPagamento -> freelahub.api.pagamento "Retorna" "Tipo TypeScript"
+        freelahub.api.contratoController -> freelahub.api.contratoRepository "Usa o tipo ContratoDetalhado" "Tipo TypeScript"
+        freelahub.api.contratoController -> freelahub.api.pagamento "Converte em JSON" "Tipo TypeScript"
+        freelahub.api.contratoController -> freelahub.api.perfilUsuario "Exige o perfil CLIENTE" "Tipo TypeScript"
+        freelahub.api.liberarPagamento -> freelahub.api.contrato "Conclui" "Chamada de método"
+        freelahub.api.listarMeusProjetos -> freelahub.api.perfilUsuario "Verifica o perfil" "Tipo TypeScript"
+        freelahub.api.listarPropostas -> freelahub.api.proposta "Retorna os dados" "Tipo TypeScript"
+        freelahub.api.postgresContratoRepository -> freelahub.api.contrato "Mapeia" "Tipo TypeScript"
+        freelahub.api.projetoConsulta -> freelahub.api.projeto "Usa o tipo StatusProjeto" "Tipo TypeScript"
+        freelahub.api.publicarProjeto -> freelahub.api.perfilUsuario "Verifica o perfil" "Tipo TypeScript"
+        freelahub.api.rotasPropostas -> freelahub.api.proposta "Converte os dados em JSON" "Tipo TypeScript"
+
+        # Relações da visão geral de Componentes
+        freelahub.webapp -> freelahub.api.areaUsuarios "Cadastra usuário e faz login" "JSON/HTTPS (REST)"
+        freelahub.webapp -> freelahub.api.areaProjetos "Publica, busca e cancela projetos" "JSON/HTTPS (REST) + JWT"
+        freelahub.webapp -> freelahub.api.areaPropostas "Envia e consulta propostas" "JSON/HTTPS (REST) + JWT"
+        freelahub.webapp -> freelahub.api.areaContratos "Aceita propostas e consulta contratos" "JSON/HTTPS (REST) + JWT"
+        freelahub.webapp -> freelahub.api.areaPagamentos "Paga, consulta e confirma a entrega" "JSON/HTTPS (REST) + JWT"
+        freelahub.api.areaProjetos -> freelahub.api.areaAcesso "Protege as rotas com" "Middleware Express"
+        freelahub.api.areaPropostas -> freelahub.api.areaAcesso "Protege as rotas com" "Middleware Express"
+        freelahub.api.areaContratos -> freelahub.api.areaAcesso "Protege as rotas com" "Middleware Express"
+        freelahub.api.areaPagamentos -> freelahub.api.areaAcesso "Protege as rotas com" "Middleware Express"
+        freelahub.api.areaUsuarios -> freelahub.api.areaErros "Encaminha erros" "Middleware Express"
+        freelahub.api.areaProjetos -> freelahub.api.areaErros "Encaminha erros" "Middleware Express"
+        freelahub.api.areaPropostas -> freelahub.api.areaErros "Encaminha erros" "Middleware Express"
+        freelahub.api.areaContratos -> freelahub.api.areaErros "Encaminha erros" "Middleware Express"
+        freelahub.api.areaPagamentos -> freelahub.api.areaErros "Encaminha erros" "Middleware Express"
+        freelahub.api.areaAcesso -> freelahub.api.areaErros "Encaminha erros" "Middleware Express"
+        freelahub.api.areaAcesso -> freelahub.api.areaSeguranca "Verifica o token por porta" "Chamada de método"
+        freelahub.api.areaUsuarios -> freelahub.api.areaSeguranca "Emite token e trata senha por portas" "Chamada de método"
+        freelahub.api.areaUsuarios -> freelahub.api.areaPersistencia "Lê e grava por portas" "Chamada de método"
+        freelahub.api.areaProjetos -> freelahub.api.areaPersistencia "Lê e grava por portas" "Chamada de método"
+        freelahub.api.areaPropostas -> freelahub.api.areaPersistencia "Lê e grava por portas" "Chamada de método"
+        freelahub.api.areaContratos -> freelahub.api.areaPersistencia "Lê e grava por portas" "Chamada de método"
+        freelahub.api.areaPagamentos -> freelahub.api.areaPersistencia "Lê e grava por portas" "Chamada de método"
+        freelahub.api.areaPropostas -> freelahub.api.areaNotificacoes "Notifica nova proposta por porta" "Chamada de método"
+        freelahub.api.areaContratos -> freelahub.api.areaNotificacoes "Notifica aceite e recusa por porta" "Chamada de método"
+        freelahub.api.areaPagamentos -> freelahub.api.areaNotificacoes "Notifica pagamento liberado por porta" "Chamada de método"
+        freelahub.api.areaPagamentos -> freelahub.api.areaGateway "Cobra e libera por porta" "Chamada de método"
+        freelahub.api.areaUsuarios -> freelahub.db "Insere o Administrador inicial" "SQL"
+        freelahub.api.areaPersistencia -> freelahub.db "Lê e grava dados" "SQL"
+        freelahub.api.areaNotificacoes -> servicoEmail "Simula o envio, sem chamada externa" "Chamada em processo (simulado)"
+        freelahub.api.areaGateway -> gatewayPagamento "Simula a integração, sem chamada externa" "Chamada em processo (simulado)"
     }
 
     views {
@@ -303,6 +382,26 @@ workspace "FreelaHub: Marketplace de Freelancers" "Modelo C4 do trabalho final d
             exclude "servicoEmail -> freelancer"
             autolayout lr 400 300
             description "Diagrama de Containers (C4 nível 2) do FreelaHub."
+        }
+
+        component freelahub.api "Componentes_Geral" {
+            title "Componentes (C4 nível 3): visão geral da API Backend"
+            include element.tag==Area
+            include freelahub.webapp freelahub.db gatewayPagamento servicoEmail
+            autolayout lr 900 200
+            description "Todas as funcionalidades da API, do RF01 ao RF07, agrupadas por área. As classes de cada área estão nos diagramas por fatia."
+        }
+
+        component freelahub.api "Codigo_Completo" {
+            title "Código (C4 nível 4): visão completa da API Backend"
+            include element.tag==AdaptadorEntrada
+            include element.tag==Aplicacao
+            include element.tag==Porta
+            include element.tag==Dominio
+            include element.tag==AdaptadorSaida
+            exclude freelahub.api.inMemoryProjetoRepository
+            autolayout lr 400 100
+            description "Rotas, middlewares, casos de uso, portas, adaptadores e domínio, do RF01 ao RF07. Os adaptadores de teste em memória não aparecem."
         }
 
         component freelahub.api "RF04_Componentes" {
@@ -436,6 +535,18 @@ workspace "FreelaHub: Marketplace de Freelancers" "Modelo C4 do trabalho final d
                 color #000000
             }
             element "AdaptadorSaida" {
+                background #d9d9d9
+                color #000000
+            }
+            element "Area de Middleware" {
+                background #b9d7f2
+                color #000000
+            }
+            element "Area de Negocio" {
+                background #2f6fb3
+                color #ffffff
+            }
+            element "Area de Saida" {
                 background #d9d9d9
                 color #000000
             }
